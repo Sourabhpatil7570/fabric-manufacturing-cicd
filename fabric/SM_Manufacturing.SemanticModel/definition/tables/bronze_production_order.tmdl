@@ -1,0 +1,168 @@
+table bronze_production_order
+	lineageTag: 69de6b7a-9d06-456e-af52-d27058fe7e07
+	sourceLineageTag: [dbo].[bronze_production_order]
+
+	column ProductionOrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: cea7b5c6-09f5-46e7-8da6-5d553186c912
+		sourceLineageTag: ProductionOrderID
+		summarizeBy: count
+		sourceColumn: ProductionOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderNumber
+		dataType: string
+		lineageTag: d646c208-fd46-42f7-bf18-7278af05c670
+		sourceLineageTag: OrderNumber
+		summarizeBy: none
+		sourceColumn: OrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlantID
+		dataType: int64
+		formatString: 0
+		lineageTag: 35d12333-7338-4c74-997f-487271cb6580
+		sourceLineageTag: PlantID
+		summarizeBy: count
+		sourceColumn: PlantID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: 8abdc5c4-d9e0-4fcc-aa56-fe1c2f5df88f
+		sourceLineageTag: ProductID
+		summarizeBy: count
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MachineID
+		dataType: int64
+		formatString: 0
+		lineageTag: 29375905-1b28-48e5-aa9f-244d4bb996e8
+		sourceLineageTag: MachineID
+		summarizeBy: none
+		sourceColumn: MachineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlannedQty
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b00b898-7b01-480a-b3b9-f4017fa53b8d
+		sourceLineageTag: PlannedQty
+		summarizeBy: sum
+		sourceColumn: PlannedQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProducedQty
+		dataType: int64
+		formatString: 0
+		lineageTag: f53bd588-e979-40ad-a607-a8316d20d048
+		sourceLineageTag: ProducedQty
+		summarizeBy: sum
+		sourceColumn: ProducedQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScrapQty
+		dataType: int64
+		formatString: 0
+		lineageTag: 63fd2e13-17cc-45b7-8c89-487ad16efe99
+		sourceLineageTag: ScrapQty
+		summarizeBy: sum
+		sourceColumn: ScrapQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ea97ab8d-6b67-4948-9d81-c6484f93f0c0
+		sourceLineageTag: StartTime
+		summarizeBy: none
+		sourceColumn: StartTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bf06085a-3acb-45cc-bae2-38f216ef4cdf
+		sourceLineageTag: EndTime
+		summarizeBy: none
+		sourceColumn: EndTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: a6182467-2bf1-433a-9d36-3cc7afe12cd1
+		sourceLineageTag: Status
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsDeleted
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b25638a0-8d4c-4929-b29b-1df16b8e346c
+		sourceLineageTag: IsDeleted
+		summarizeBy: none
+		sourceColumn: IsDeleted
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2f150776-5721-4025-877c-4b0a426f5d83
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0720171d-66fb-449a-80fe-18b50ddc3c71
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column _load_ts
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 08091877-c196-4047-ac09-df45558506aa
+		sourceLineageTag: _load_ts
+		summarizeBy: none
+		sourceColumn: _load_ts
+
+		annotation SummarizationSetBy = Automatic
+
+	column _pipeline_run_id
+		dataType: string
+		lineageTag: c4f7c755-77e1-4b4e-b19d-2f6ecd640260
+		sourceLineageTag: _pipeline_run_id
+		summarizeBy: none
+		sourceColumn: _pipeline_run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bronze_production_order = entity
+		mode: directLake
+		source
+			entityName: bronze_production_order
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Bronze'
+

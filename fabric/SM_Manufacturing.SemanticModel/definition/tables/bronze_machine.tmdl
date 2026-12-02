@@ -1,0 +1,126 @@
+table bronze_machine
+	lineageTag: 38a540b1-1ee0-454b-927a-7fa383850134
+	sourceLineageTag: [dbo].[bronze_machine]
+
+	column MachineID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f514ad7-10b6-4436-9c23-30269e99d428
+		sourceLineageTag: MachineID
+		summarizeBy: none
+		sourceColumn: MachineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MachineCode
+		dataType: string
+		lineageTag: d3b0b087-c815-4c8c-b693-d382b1c92b47
+		sourceLineageTag: MachineCode
+		summarizeBy: none
+		sourceColumn: MachineCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlantID
+		dataType: int64
+		formatString: 0
+		lineageTag: 53ee369d-f84b-4021-be5b-1ef6a42aa185
+		sourceLineageTag: PlantID
+		summarizeBy: none
+		sourceColumn: PlantID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MachineType
+		dataType: string
+		lineageTag: 2d1fcbe9-dae1-4ac2-8e13-3efcf1dcf96f
+		sourceLineageTag: MachineType
+		summarizeBy: none
+		sourceColumn: MachineType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manufacturer
+		dataType: string
+		lineageTag: a6f7cbd2-1239-4001-8c2d-4c1e32be5ab0
+		sourceLineageTag: Manufacturer
+		summarizeBy: none
+		sourceColumn: Manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column InstallDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 71d3e325-58d4-4567-a16d-2e8e8f1dfa15
+		sourceLineageTag: InstallDate
+		summarizeBy: none
+		sourceColumn: InstallDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 79208ebf-962f-476c-80d3-65c7a9d184c7
+		sourceLineageTag: Status
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsDeleted
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 47887c77-6390-4bc4-ab22-39dd3738cf63
+		sourceLineageTag: IsDeleted
+		summarizeBy: none
+		sourceColumn: IsDeleted
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 922afe05-fc62-4753-ad56-46b33febd568
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 08ecd9d1-e681-427f-905b-5e9e5604d627
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column _load_ts
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 31de797b-fdec-4af4-9a91-f55efe93032e
+		sourceLineageTag: _load_ts
+		summarizeBy: none
+		sourceColumn: _load_ts
+
+		annotation SummarizationSetBy = Automatic
+
+	column _pipeline_run_id
+		dataType: string
+		lineageTag: 8aca399a-7d5c-4181-a626-95b40ce280dc
+		sourceLineageTag: _pipeline_run_id
+		summarizeBy: none
+		sourceColumn: _pipeline_run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bronze_machine = entity
+		mode: directLake
+		source
+			entityName: bronze_machine
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Bronze'
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_Create_ETL_Tables"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3b66c05b-7bde-a8ac-4b5e-7edf1d891763"
+  }
+}

@@ -1,0 +1,125 @@
+table bronze_plant
+	lineageTag: d0efe050-885c-422a-9f9f-484dc3a17d23
+	sourceLineageTag: [dbo].[bronze_plant]
+
+	column PlantID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9264c144-fc04-44b6-9884-64207bd37503
+		sourceLineageTag: PlantID
+		summarizeBy: none
+		sourceColumn: PlantID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlantCode
+		dataType: string
+		lineageTag: 2f8f612a-6c8a-4933-b5ed-02f446096382
+		sourceLineageTag: PlantCode
+		summarizeBy: none
+		sourceColumn: PlantCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlantName
+		dataType: string
+		lineageTag: 8ef3df4b-1c90-4191-bd42-051329fab2c9
+		sourceLineageTag: PlantName
+		summarizeBy: none
+		sourceColumn: PlantName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 39633173-443c-4fe5-a530-930507543379
+		sourceLineageTag: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 6502ed83-feba-4aaf-b312-cacc25f4a512
+		sourceLineageTag: State
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 6962a9e9-0ff1-4b12-9880-4f75462900f3
+		sourceLineageTag: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column DailyCapacityUnits
+		dataType: int64
+		formatString: 0
+		lineageTag: a65db258-fb27-4a19-99ee-3cfdd5954ee4
+		sourceLineageTag: DailyCapacityUnits
+		summarizeBy: none
+		sourceColumn: DailyCapacityUnits
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsDeleted
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 78c797ca-cf40-42a4-82c6-2e9afa7ab909
+		sourceLineageTag: IsDeleted
+		summarizeBy: none
+		sourceColumn: IsDeleted
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5c9ed1b8-e25e-4f67-980b-de5871803ada
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ff155a9a-91b8-4af8-b91f-2ec5ed4adaf0
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column _load_ts
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 57ba885a-c7d7-4be7-9b68-e593863274d7
+		sourceLineageTag: _load_ts
+		summarizeBy: none
+		sourceColumn: _load_ts
+
+		annotation SummarizationSetBy = Automatic
+
+	column _pipeline_run_id
+		dataType: string
+		lineageTag: 864da0ca-de55-4cc0-9385-570c8dc75b82
+		sourceLineageTag: _pipeline_run_id
+		summarizeBy: none
+		sourceColumn: _pipeline_run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bronze_plant = entity
+		mode: directLake
+		source
+			entityName: bronze_plant
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Bronze'
+

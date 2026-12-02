@@ -1,0 +1,119 @@
+table bronze_product
+	lineageTag: 6996431e-89ca-46bd-a9a9-8a3f5b65279f
+	sourceLineageTag: [dbo].[bronze_product]
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6915bbb2-5ca0-4c1e-aa59-b769dfef19bd
+		sourceLineageTag: ProductID
+		summarizeBy: count
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCode
+		dataType: string
+		lineageTag: a18df556-b434-4ff2-9d0d-aede74fda7a1
+		sourceLineageTag: ProductCode
+		summarizeBy: none
+		sourceColumn: ProductCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 6e563e78-e42a-4cad-be74-ddb309732f3c
+		sourceLineageTag: ProductName
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 92994e78-91b1-4a47-b18c-f126653290e7
+		sourceLineageTag: Category
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitCost
+		dataType: double
+		lineageTag: 2c472e62-2dc1-4f99-b2a9-94c812794920
+		sourceLineageTag: UnitCost
+		summarizeBy: sum
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 5416f421-ce8c-49a2-89d9-b558498c1b34
+		sourceLineageTag: UnitPrice
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsDeleted
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3213eec8-c8af-4ed8-976e-1182fce37146
+		sourceLineageTag: IsDeleted
+		summarizeBy: none
+		sourceColumn: IsDeleted
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e77ad4ac-d78e-49e5-ac78-d69d1ed270f8
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 043cb4d8-87d5-484e-8abc-7dd65c68c28f
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column _load_ts
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 08495f4a-1661-40e7-a745-c4ed80d69758
+		sourceLineageTag: _load_ts
+		summarizeBy: none
+		sourceColumn: _load_ts
+
+		annotation SummarizationSetBy = Automatic
+
+	column _pipeline_run_id
+		dataType: string
+		lineageTag: 77ba3106-5d6b-46e8-9955-7f750a887b7e
+		sourceLineageTag: _pipeline_run_id
+		summarizeBy: none
+		sourceColumn: _pipeline_run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bronze_product = entity
+		mode: directLake
+		source
+			entityName: bronze_product
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Bronze'
+

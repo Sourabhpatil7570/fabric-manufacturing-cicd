@@ -1,0 +1,17 @@
+relationship 635c625a-2022-2cba-8694-c43b0ab4a9a5
+	fromColumn: bronze_machine_downtime._load_ts
+	toColumn: bronze_machine._load_ts
+
+relationship 4569f5b7-6834-acb4-e002-f50f840b60e9
+	isActive: false
+	fromColumn: bronze_machine_downtime.MachineID
+	toColumn: bronze_machine.MachineID
+
+relationship 14276a3c-0f2f-0faa-37b2-396d6c8b6824
+	fromColumn: bronze_machine.PlantID
+	toColumn: bronze_plant.PlantID
+
+relationship d807a3f8-0519-e78f-10be-765d6de1aeb3
+	fromColumn: bronze_production_order.MachineID
+	toColumn: bronze_machine.MachineID
+

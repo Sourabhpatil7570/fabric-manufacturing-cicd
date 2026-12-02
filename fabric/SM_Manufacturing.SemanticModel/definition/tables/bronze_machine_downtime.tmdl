@@ -1,0 +1,128 @@
+table bronze_machine_downtime
+	lineageTag: 6087cd4e-cfcd-4160-a8df-5e43cb17e811
+	sourceLineageTag: [dbo].[bronze_machine_downtime]
+
+	column DowntimeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 121f3eef-261a-4a9e-b000-f8970264895b
+		sourceLineageTag: DowntimeID
+		summarizeBy: count
+		sourceColumn: DowntimeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MachineID
+		dataType: int64
+		formatString: 0
+		lineageTag: ad7cf66e-944f-451f-949e-80cd5b45e0d5
+		sourceLineageTag: MachineID
+		summarizeBy: count
+		sourceColumn: MachineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7509b4bf-5999-4362-a79d-608a8c9b1d4c
+		sourceLineageTag: StartTime
+		summarizeBy: none
+		sourceColumn: StartTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ca1d3941-1a65-4318-a6b0-70fe09acd6e1
+		sourceLineageTag: EndTime
+		summarizeBy: none
+		sourceColumn: EndTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column DurationMin
+		dataType: int64
+		formatString: 0
+		lineageTag: 31e3b85a-7b97-49a3-bdab-13960911e53c
+		sourceLineageTag: DurationMin
+		summarizeBy: sum
+		sourceColumn: DurationMin
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reason
+		dataType: string
+		lineageTag: 92b4279e-f661-4407-9f90-8772a92adc51
+		sourceLineageTag: Reason
+		summarizeBy: none
+		sourceColumn: Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column DowntimeType
+		dataType: string
+		lineageTag: 0ed6784b-b066-4ee1-a5c2-c3f9ce254617
+		sourceLineageTag: DowntimeType
+		summarizeBy: none
+		sourceColumn: DowntimeType
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsDeleted
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c67ce612-a963-4825-b300-dd37d3058727
+		sourceLineageTag: IsDeleted
+		summarizeBy: none
+		sourceColumn: IsDeleted
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2557d35f-47eb-421c-9171-82ac985aec50
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8a4a240f-1709-4403-9dbc-4e6b3cdbc6b4
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column _load_ts
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: da552aa5-90ff-46f4-8713-e838eee6112a
+		sourceLineageTag: _load_ts
+		summarizeBy: none
+		sourceColumn: _load_ts
+
+		annotation SummarizationSetBy = Automatic
+
+	column _pipeline_run_id
+		dataType: string
+		lineageTag: dfe59159-7157-4438-afa3-fe254955d0a7
+		sourceLineageTag: _pipeline_run_id
+		summarizeBy: none
+		sourceColumn: _pipeline_run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bronze_machine_downtime = entity
+		mode: directLake
+		source
+			entityName: bronze_machine_downtime
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Bronze'
+

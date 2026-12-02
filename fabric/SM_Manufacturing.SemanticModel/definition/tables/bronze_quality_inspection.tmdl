@@ -1,0 +1,137 @@
+table bronze_quality_inspection
+	lineageTag: a9244939-bd05-46d7-9e4c-bac0d2d5d4cb
+	sourceLineageTag: [dbo].[bronze_quality_inspection]
+
+	column InspectionID
+		dataType: int64
+		formatString: 0
+		lineageTag: b715606a-3153-46cd-b669-cd5580554f5e
+		sourceLineageTag: InspectionID
+		summarizeBy: count
+		sourceColumn: InspectionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductionOrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: 5eee7cfc-cb0d-4fd8-96bd-c2f956ff0ff7
+		sourceLineageTag: ProductionOrderID
+		summarizeBy: count
+		sourceColumn: ProductionOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column InspectionTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 85586eda-043f-44c2-9eec-3cd0eff23a44
+		sourceLineageTag: InspectionTime
+		summarizeBy: none
+		sourceColumn: InspectionTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column Inspector
+		dataType: string
+		lineageTag: 0b8e8801-2768-4413-87e5-7c014eb6aed6
+		sourceLineageTag: Inspector
+		summarizeBy: none
+		sourceColumn: Inspector
+
+		annotation SummarizationSetBy = Automatic
+
+	column SampleSize
+		dataType: int64
+		formatString: 0
+		lineageTag: 76a21edc-3fb9-4c96-8aa1-e55658bd05b4
+		sourceLineageTag: SampleSize
+		summarizeBy: sum
+		sourceColumn: SampleSize
+
+		annotation SummarizationSetBy = Automatic
+
+	column DefectCount
+		dataType: int64
+		formatString: 0
+		lineageTag: f6437186-39fd-4c6e-a5ec-59eec2b6df01
+		sourceLineageTag: DefectCount
+		summarizeBy: sum
+		sourceColumn: DefectCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column DefectType
+		dataType: string
+		lineageTag: e4bbb64a-ac76-4a9d-b93c-b173f7cb33d2
+		sourceLineageTag: DefectType
+		summarizeBy: none
+		sourceColumn: DefectType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Result
+		dataType: string
+		lineageTag: ba95c0e9-fe2e-4cf3-ab87-daac91c90ed8
+		sourceLineageTag: Result
+		summarizeBy: none
+		sourceColumn: Result
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsDeleted
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 34fb8a45-c02b-4e29-a6d0-728ffd80df81
+		sourceLineageTag: IsDeleted
+		summarizeBy: none
+		sourceColumn: IsDeleted
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c244236b-0a2b-45cb-995d-871bf00995c7
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 47ac7821-8a48-4328-9ce8-2973756a80f8
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column _load_ts
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 871c5e7c-b1a5-4e60-92d1-e89eb35644d4
+		sourceLineageTag: _load_ts
+		summarizeBy: none
+		sourceColumn: _load_ts
+
+		annotation SummarizationSetBy = Automatic
+
+	column _pipeline_run_id
+		dataType: string
+		lineageTag: 3c4b737f-0b03-443f-bb47-321929cb5145
+		sourceLineageTag: _pipeline_run_id
+		summarizeBy: none
+		sourceColumn: _pipeline_run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bronze_quality_inspection = entity
+		mode: directLake
+		source
+			entityName: bronze_quality_inspection
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Bronze'
+
