@@ -26,6 +26,18 @@
 # META   }
 # META }
 
+# CELL ********************
+
+import time
+_start_time = time.time()
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
 # PARAMETERS CELL ********************
 
 table_id = 1
