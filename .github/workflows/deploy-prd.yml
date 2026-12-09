@@ -1,0 +1,32 @@
+name: Deploy to PRD
+
+on:
+  push:
+    branches: [main]
+    paths: ["fabric/**"]      # run only when Fabric items change
+  workflow_dispatch:          # also allows a manual "Run workflow" button
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: prd          # waits for your approval
+
+    steps:
+      - name: Get repo code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install libraries
+        run: pip install fabric-cicd azure-identity
+
+      - name: Deploy to PRD
+        run: python scripts/deploy.py
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          PRD_WORKSPACE_ID: ${{ vars.PRD_WORKSPACE_ID }}
