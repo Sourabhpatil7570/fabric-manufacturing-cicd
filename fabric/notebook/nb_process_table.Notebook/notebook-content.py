@@ -28,6 +28,17 @@
 
 # CELL ********************
 
+#this is testing of CICD only.
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
 import time
 _start_time = time.time()
 
